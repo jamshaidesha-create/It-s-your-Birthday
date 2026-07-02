@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Surprise ♡</title>
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Configuration to match your exact styling theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#fdfbf7',
+              100: '#faf6f0',
+              200: '#efe6dd',
+              300: '#e6dacb',
+              400: '#e6a8af',
+              500: '#d4b59e',
+              800: '#59606d',
+            },
+            bgCream: '#faf6f0',
+            textMain: '#59606d',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            handwriting: ['"Great Vibes"', 'cursive'],
+            stylish: ['"Great Vibes"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      background-color: #faf6f0;
+      color: #59606d;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    /* Elegant floating animation for background hearts */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.35;
+      }
+      90% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 0;
+      color: #e6a8af;
+      opacity: 0;
+    }
+    
+    /* Screen transition animations */
+    .screen {
+      transition: opacity 0.5s ease-in-out;
+    }
+    
+    /* Cute scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #efe6dd;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e6a8af;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen">
+
+  <!-- Background Floating Hearts (Rendered via JS) -->
+  <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- 1. ENVELOPE SCREEN -->
+  <section id="screen-envelope" class="screen min-h-screen flex flex-col items-center justify-center p-4 relative z-10 opacity-100">
+    <div class="text-center mb-16 max-w-xl">
+      <h1 class="text-3xl md:text-4xl font-serif text-[#59606d] mb-2 tracking-wide animate-pulse">
+        a little something for you
+      </h1>
+      <p class="text-4xl md:text-5xl font-stylish text-[#d4b59e] mt-2">
+        happy birthday ♡
+      </p>
+    </div>
+
+    <!-- Interactive Envelope with Flaps -->
+    <div class="cursor-pointer relative z-10 mt-4 group" onclick="goToScreen('welcome')">
+      <!-- Envelope Wobble Animation -->
+      <div class="animate-bounce" style="animation-duration: 3s;">
+        <!-- Envelope Container -->
+        <div class="w-80 h-52 bg-[#efe6dd] rounded-sm shadow-xl flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:shadow-2xl">
+          <!-- SVG Envelope Flaps -->
+          <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+            <!-- Left Flap -->
+            <path d="M0,0 L50,50 L0,100 Z" fill="#efe6dd" stroke="rgba(0,0,0,0.02)" stroke-width="1"/>
+            <!-- Right Flap -->
+            <path d="M100,0 L50,50 L100,100 Z" fill="#efe6dd" stroke="rgba(0,0,0,0.02)" stroke-width="1"/>
+            <!-- Bottom Flap -->
+            <path d="M0,100 L50,50 L100,100 Z" fill="#ebdcd0" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+            <!-- Top Flap -->
+            <path d="M0,0 L50,55 L100,0 Z" fill="#e6dacb" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+          </svg>
+          
+          <!-- Romantic Wax Seal / Heart Button -->
+          <div class="absolute top-[55%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[#e6a8af] rounded-full flex items-center justify-center shadow-lg z-10 text-white transition-all duration-500 group-hover:scale-110">
+            <!-- Inline Heart Icon -->
+            <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="text-center mt-8 text-xs text-[#e6a8af] font-sans tracking-[0.2em] uppercase animate-pulse">
+        Tap To Open
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. WELCOME SCREEN -->
+  <section id="screen-welcome" class="screen min-h-screen flex flex-col items-center justify-center p-6 relative z-10 hidden opacity-0">
+    <div class="w-full max-w-2xl bg-white rounded-[32px] shadow-[0_4px_24px_rgba(0,0,0,0.03)] p-8 md:p-12 relative overflow-hidden">
+      
+      <div class="text-center mb-10">
+        <p class="text-xs font-sans tracking-[0.2em] uppercase text-gray-400 mb-6 flex items-center justify-center gap-4">
+          <span class="w-8 h-px bg-gray-200"></span>
+          Only For You
+          <span class="w-8 h-px bg-gray-200"></span>
+        </p>
+        <h1 class="text-4xl md:text-5xl font-serif text-[#59606d] mb-4">
+          Happy Birthday
+        </h1>
+        <h2 class="text-4xl font-stylish text-[#d4b59e]">
+          My Love
+        </h2>
+      </div>
+
+      <div class="text-center mb-12 text-gray-600 font-sans text-sm md:text-base leading-relaxed max-w-md mx-auto">
+        Today is yours. A whole little garden of wishes — for every laugh we've shared, every silly moment, and every reason you make the world brighter. Pause for a beat, and let me celebrate you properly.
+      </div>
+
+      <!-- Playable Ambient Music Player -->
+      <div class="bg-[#faf6f0] rounded-2xl p-5 flex items-center gap-5 mb-10 max-w-sm mx-auto shadow-sm">
+        <div class="w-12 h-12 bg-white shadow-sm rounded-full flex items-center justify-center text-[#e6a8af]">
+          <!-- Music Note Icon -->
+          <svg class="w-5 h-5 fill-none stroke-current" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 10l12-3M6 18a3 3 0 100-6 3 3 0 000 6zm12-2a3 3 0 100-6 3 3 0 000 6z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm font-medium text-gray-700">A song for your day</h3>
+          <p class="text-[10px] tracking-wider text-gray-400 mt-1 uppercase font-semibold">With Love</p>
+          <div class="w-full h-1 bg-gray-200 rounded-full mt-3 overflow-hidden relative">
+            <div id="music-progress" class="h-full bg-[#e6a8af] rounded-full w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+        <button id="btn-music" onclick="toggleMusic()" class="w-12 h-12 bg-[#e6a8af] rounded-full flex items-center justify-center text-white shadow-md hover:bg-[#d997a0] transition-colors">
+          <!-- Play Icon -->
+          <svg id="icon-play" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <!-- Pause Icon (hidden by default) -->
+          <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Slide Controls -->
+      <div class="flex justify-center">
+        <button onclick="goToScreen('album')" class="bg-[#e6a8af] text-white px-10 py-4 rounded-full font-sans tracking-[0.2em] text-xs uppercase shadow-md hover:bg-[#d997a0] transition-all flex items-center gap-3 hover:translate-x-1 duration-300">
+          See Our Album 
+          <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ALBUM SCREEN -->
+  <section id="screen-album" class="screen min-h-screen flex flex-col items-center justify-center p-4 md:p-8 relative z-10 hidden opacity-0">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-serif text-[#59606d] mb-3 tracking-wide">
+        our little album
+      </h1>
+      <p class="text-xs font-sans tracking-[0.2em] text-gray-500 uppercase font-semibold">
+        a few of my favourite moments with you ♡
+      </p>
+    </div>
+
+    <!-- Memory Carousel Container -->
+    <div class="flex items-center justify-center w-full relative h-[65vh] max-h-[500px] min-h-[400px]">
+      <!-- Prev Button -->
+      <button id="btn-album-prev" onclick="changeAlbumIndex(-1)" class="absolute left-2 md:left-8 z-20 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gray-500 transition-all hover:scale-110 disabled:opacity-0 disabled:pointer-events-none">
+        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Polaroid-style Card Frame -->
+      <div class="w-72 h-80 md:w-80 md:h-[400px] relative">
+        <div id="polaroid-card" class="absolute inset-0 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-3 pb-16 md:p-4 md:pb-20 flex flex-col transition-all duration-300">
+          <!-- Image/Video Area inside Polaroid -->
+          <div class="relative flex-1 w-full bg-gray-100 overflow-hidden flex items-center justify-center rounded-sm">
+            <div id="polaroid-media" class="w-full h-full"></div>
+          </div>
+          
+          <!-- Polaroid Caption -->
+          <div class="absolute bottom-4 left-0 w-full text-center px-4">
+            <h3 id="polaroid-caption" class="font-handwriting text-3xl text-gray-800">
+              happy birthday !!
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Button -->
+      <button id="btn-album-next" onclick="changeAlbumIndex(1)" class="absolute right-2 md:right-8 z-20 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gray-500 transition-all hover:scale-110">
+        <svg class="w-6 h-6 fill-none stroke-current" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Next Section Button -->
+    <div class="h-16 mt-12 flex items-center justify-center">
+      <button id="btn-to-bouquet" onclick="goToScreen('bouquet')" class="bg-[#e6a8af] text-white px-10 py-4 rounded-full font-sans tracking-[0.2em] text-xs uppercase shadow-md hover:bg-[#d997a0] transition-all hidden">
+        Pick A Flower
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. BOUQUET SCREEN -->
+  <section id="screen-bouquet" class="screen min-h-screen flex flex-col items-center justify-center p-6 relative z-10 hidden opacity-0">
+    <div class="text-center mb-16">
+      <h1 class="text-3xl md:text-4xl font-serif text-[#59606d] mb-4 tracking-wide">
+        reasons why you are so special
+      </h1>
+      <p class="text-sm font-sans text-gray-500">
+        pick each flower — to read what I love about you most ♡
+      </p>
+    </div>
+
+    <!-- Flower Cards Container -->
+    <div class="flex flex-wrap justify-center items-end gap-6 md:gap-8 relative mb-16 max-w-4xl w-full">
+      
+      <!-- Flower 1 (🌸 Cherry Blossom) -->
+      <div onclick="openWish(1)" class="w-32 h-40 bg-white rounded-t-[60px] shadow-[0_8px_30px_rgba(0,0,0,0.03)] border border-white/40 flex flex-col items-center pt-10 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group">
+        <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300 text-center">
+          🌸
+        </div>
+        <p id="label-flower-1" class="text-[10px] font-sans tracking-[0.2em] font-medium text-[#d4b59e] transition-colors duration-300 uppercase">
+          PICK ME
+        </p>
+      </div>
+
+      <!-- Flower 2 (🌻 Sunflower) -->
+      <div onclick="openWish(2)" class="w-32 h-40 bg-white rounded-t-[60px] shadow-[0_8px_30px_rgba(0,0,0,0.03)] border border-white/40 flex flex-col items-center pt-10 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group">
+        <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300 text-center">
+          🌻
+        </div>
+        <p id="label-flower-2" class="text-[10px] font-sans tracking-[0.2em] font-medium text-[#d4b59e] transition-colors duration-300 uppercase">
+          PICK ME
+        </p>
+      </div>
+
+      <!-- Flower 3 (🪻 Lavender) -->
+      <div onclick="openWish(3)" class="w-32 h-40 bg-white rounded-t-[60px] shadow-[0_8px_30px_rgba(0,0,0,0.03)] border border-white/40 flex flex-col items-center pt-10 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group">
+        <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-300 text-center">
+          🪻
+        </div>
+        <p id="label-flower-3" class="text-[10px] font-sans tracking-[0.2em] font-medium text-[#d4b59e] transition-colors duration-300 uppercase">
+          PICK ME
+        </p>
+      </div>
+      
+    </div>
+
+    <!-- Next Section Button -->
+    <div class="h-16 flex items-center justify-center">
+      <button id="btn-to-intro" onclick="goToScreen('letter-intro')" class="bg-[#e6a8af] text-white px-10 py-4 rounded-full font-sans tracking-[0.2em] text-xs uppercase shadow-md hover:bg-[#d997a0] transition-all hidden">
+        Next
+      </button>
+    </div>
+  </section>
+
+  <!-- ROMANTIC MODAL DIALOG -->
+  <div id="wish-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#faf6f0]/85 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeWish()">
+    <div class="bg-white p-8 md:p-10 rounded-2xl shadow-2xl max-w-md w-full relative transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+      <!-- Close Button -->
+      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors" onclick="closeWish()">
+        <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      
+      <div class="text-center mt-2">
+        <div id="modal-emoji" class="text-5xl mb-6 animate-pulse">🌸</div>
+        <h3 id="modal-title" class="text-xs font-sans tracking-[0.2em] text-gray-400 mb-4 uppercase font-semibold">
+          YOUR LAUGH
+        </h3>
+        <p id="modal-content" class="text-gray-600 font-sans leading-relaxed text-sm md:text-base">
+          Content goes here.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. LETTER INTRO SCREEN -->
+  <section id="screen-letter-intro" class="screen min-h-screen flex flex-col items-center justify-center p-6 relative z-10 hidden opacity-0">
+    <div class="bg-white rounded-3xl shadow-xl p-10 md:p-14 max-w-md text-center relative border border-white/50">
+      
+      <!-- Heart badge on top -->
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white rounded-full p-2 shadow-sm border border-gray-100">
+        <div class="bg-[#faf6f0] rounded-full w-14 h-14 flex items-center justify-center text-[#e6a8af] animate-pulse">
+          <svg class="w-6 h-6 fill-current text-[#e6a8af]" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="text-3xl font-serif text-[#59606d] mt-6 mb-6">
+        Happy Birthday
+      </h2>
+      
+      <p class="text-sm text-gray-500 mb-10 font-sans leading-relaxed">
+        Thank you for being you — for the patience, the late-night talks, the silly inside jokes. I hope today feels as gentle and special as you've always made my days feel.
+      </p>
+
+      <button onclick="goToScreen('letter')" class="bg-[#e6a8af] text-white px-10 py-4 rounded-full font-sans tracking-[0.2em] text-xs shadow-md hover:bg-[#d997a0] transition-colors inline-block uppercase">
+        Read My Letter
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. LETTER SCREEN -->
+  <section id="screen-letter" class="screen min-h-screen flex flex-col items-center justify-center p-4 md:p-8 relative z-10 hidden opacity-0">
+    <div class="w-full max-w-2xl bg-white shadow-xl rounded-2xl p-8 md:p-16 relative overflow-hidden my-8">
+      
+      <div class="text-center mb-12">
+        <p class="text-xs font-sans tracking-[0.2em] uppercase text-gray-400 mb-6 flex items-center justify-center gap-4">
+          <span class="w-8 h-px bg-gray-200"></span>
+          A Letter For You
+          <span class="w-8 h-px bg-gray-200"></span>
+        </p>
+        <h1 class="text-4xl md:text-5xl font-serif text-[#59606d]">
+          My Love,
+        </h1>
+      </div>
+
+      <div class="space-y-6 text-gray-600 font-sans leading-relaxed md:text-lg px-2 md:px-4">
+        <p>
+          Happy Birthday My Love,
+        </p>
+        <p>
+          Many many happy returns of the day. Aj mera banda 25 ka hogya ab to uncle ban gy ap. Now I can call you uncle. No matter what life brings us, whether the days are full of happiness or difficult moments, I want you to know one thing — I will always be here for you.
+        </p>
+        <p>
+          Through the good times and the hard times, through every smile and every challenge, I want to stand beside you. Thank you for being such an important part of my life and for giving me so many beautiful memories.
+        </p>
+        <p>
+          And when you feel like no one is there for you, I want you to remember that I will be.
+        </p>
+        <p>
+          In your quiet moments, in difficult days, in times when things don't make sense and you feel alone — I'll stand beside you. You don't have to go through everything by yourself.
+        </p>
+        <p>
+          No matter how life changes, I'll always be someone you can talk to, lean on, and count on.
+        </p>
+        <p>
+          When the world feels distant, I'll still be here for you ❤️
+        </p>
+        <p>
+          Again Happy birthday to you ❤️. I love you so much and i will be always love you. I know always sounds filmy but i promise I will.
+        </p>
+        
+        <div class="pt-12 flex flex-col items-start gap-2">
+          <p class="font-stylish text-4xl md:text-5xl text-[#d4b59e] mt-4">
+            Forever yours Esha, ❤️
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT STATE ENGINE & CAROUSEL LOGIC -->
+  <script>
+    // --- MEMORIES CAROUSEL DATA ---
+    const MEMORIES = [
+      {
+        id: 1,
+        type: "image",
+        src: "picture.jpeg",
+        caption: "happy birthday !!"
+      },
+      {
+        id: 2,
+        type: "video",
+        src: "vedio.mp4",
+        caption: "my favorite person"
+      },
+      {
+        id: 3,
+        type: "image",
+        src: "image.jpeg",
+        caption: "forever yours"
+      }
+    ];
+
+    // --- FLOWER POPUP DETAILS ---
+    const WISHES = {
+      1: {
+        emoji: "🌸",
+        title: "YOUR LAUGH",
+        content: "One of my favorite things about you is the way you laugh. It’s the kind of laugh that makes everything feel lighter and somehow turns ordinary moments into special ones. I hope you never lose that smile and that beautiful way of finding happiness in little things, because it suits you so well and makes the people around you feel happy too ❤️"
+      },
+      2: {
+        emoji: "🌻",
+        title: "YOUR PRESENCE",
+        content: "You make me happy without even trying — just showing up, being yourself, and being there. It’s funny how someone can make an ordinary day feel special without doing anything at all. Thank you for being you ❤️"
+      },
+      3: {
+        emoji: "🪻",
+        title: "YOUR KIND HEART",
+        content: "Your kind heart is one of the things I admire the most about you. The way you care, the way you understand, and the way you make things feel okay without even realizing it means so much to me."
+      }
+    };
+
+    let currentAlbumIndex = 0;
+    const clickedFlowers = new Set();
+    let isMusicPlaying = false;
+    let audio = null;
+    let fallbackMusicInterval = null;
+    let fallbackMusicPercent = 0;
+
+    // --- BACKGROUND HEART GENERATION ---
+    function initFloatingHearts() {
+      const container = document.getElementById('hearts-container');
+      const heartCount = 15;
+      
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        
+        // Inline SVG heart paths
+        heart.innerHTML = `
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+        
+        // Random dimensions
+        const size = Math.random() * 8 + 8; // 8px to 16px
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.left = `${Math.random() * 100}%`;
+        
+        // Delay & duration styling
+        const delay = Math.random() * 15;
+        const duration = 12 + Math.random() * 10;
+        
+        heart.style.animation = `floatUp ${duration}s linear infinite`;
+        heart.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(heart);
+      }
+    }
+
+    // --- SCREEN STATE ROUTING ---
+    function goToScreen(screenId) {
+      const screens = ['envelope', 'welcome', 'album', 'bouquet', 'letter-intro', 'letter'];
+      
+      screens.forEach(id => {
+        const screenEl = document.getElementById(`screen-${id}`);
+        if (!screenEl) return;
+        
+        if (id === screenId) {
+          // Show the screen
+          screenEl.classList.remove('hidden');
+          // Force browser layout reflow
+          void screenEl.offsetHeight;
+          screenEl.classList.remove('opacity-0');
+          screenEl.classList.add('opacity-100');
+          
+          // Scroll smoothly to top
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          // Fade out
+          screenEl.classList.remove('opacity-100');
+          screenEl.classList.add('opacity-0');
+          // Wait for fadeout before adding hidden class
+          setTimeout(() => {
+            if (screenEl.classList.contains('opacity-0')) {
+              screenEl.classList.add('hidden');
+            }
+          }, 500);
+        }
+      });
+
+      // Special initializations on screen load
+      if (screenId === 'album') {
+        renderAlbumItem();
+      }
+    }
+
+    // --- HIGH-FIDELITY AUDIO PLAYER ---
+    function toggleMusic() {
+      const progress = document.getElementById('music-progress');
+      const playIcon = document.getElementById('icon-play');
+      const pauseIcon = document.getElementById('icon-pause');
+      
+      if (!audio) {
+        // High-quality, romantic royalty-free acoustic piano loop
+        audio = new Audio('https://assets.mixkit.co/music/preview/mixkit-delicate-piano-warm-light-2012.mp3');
+        audio.loop = true;
+        
+        // Dynamically update progress bar with actual song timestamp
+        audio.addEventListener('timeupdate', () => {
+          if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progress.style.width = `${percent}%`;
+          }
+        });
+      }
+
+      if (isMusicPlaying) {
+        audio.pause();
+        isMusicPlaying = false;
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        if (fallbackMusicInterval) {
+          clearInterval(fallbackMusicInterval);
+        }
+      } else {
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+        }).catch(err => {
+          console.log("Audio autoplay prevented by browser. Running fallback animation.", err);
+          // Standard browser behavior: simulate player visually if audio fails to play
+          isMusicPlaying = true;
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          
+          fallbackMusicInterval = setInterval(() => {
+            fallbackMusicPercent = (fallbackMusicPercent + 0.5) % 100;
+            progress.style.width = `${fallbackMusicPercent}%`;
+          }, 100);
+        });
+      }
+    }
+
+    // --- ALBUM CAROUSEL LOGIC ---
+    function renderAlbumItem() {
+      const item = MEMORIES[currentAlbumIndex];
+      const mediaContainer = document.getElementById('polaroid-media');
+      const captionText = document.getElementById('polaroid-caption');
+      const card = document.getElementById('polaroid-card');
+      const prevBtn = document.getElementById('btn-album-prev');
+      const nextBtn = document.getElementById('btn-album-next');
+      const continueBtn = document.getElementById('btn-to-bouquet');
+
+      // Random natural rotation tilts for Polaroid realism
+      const tilts = ['-rotate-2', 'rotate-1', 'rotate-2', '-rotate-1'];
+      const currentTilt = tilts[currentAlbumIndex % tilts.length];
+      card.className = `absolute inset-0 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-3 pb-16 md:p-4 md:pb-20 flex flex-col transition-all duration-300 ${currentTilt}`;
+
+      // Navigation arrow states
+      if (currentAlbumIndex === 0) {
+        prevBtn.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        prevBtn.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      // Show "Pick A Flower" transition button when final slide is reached
+      if (currentAlbumIndex === MEMORIES.length - 1) {
+        nextBtn.classList.add('opacity-0', 'pointer-events-none');
+        continueBtn.classList.remove('hidden');
+        continueBtn.classList.add('inline-block');
+      } else {
+        nextBtn.classList.remove('opacity-0', 'pointer-events-none');
+        continueBtn.classList.add('hidden');
+      }
+
+      captionText.innerText = item.caption;
+
+      // Mount image/video source or render fallback illustration gracefully
+      if (item.type === "video") {
+        mediaContainer.innerHTML = `
+          <video src="${item.src}" class="w-full h-full object-cover object-top" autoplay loop muted playsinline onerror="handleMediaError(this)"></video>
+        `;
+      } else {
+        mediaContainer.innerHTML = `
+          <img src="${item.src}" alt="Memory" class="w-full h-full object-cover object-top" onerror="handleMediaError(this)">
+        `;
+      }
+    }
+
+    function handleMediaError(element) {
+      const container = element.parentElement;
+      container.innerHTML = `
+        <div class="flex flex-col items-center justify-center p-6 text-center h-full bg-[#fdfbf7] text-[#d4b59e]">
+          <svg class="w-12 h-12 mb-3 stroke-current fill-none" stroke-width="1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <p class="text-[10px] uppercase tracking-widest text-gray-400 font-sans font-semibold">Sweet Memory Loaded</p>
+        </div>
+      `;
+    }
+
+    function changeAlbumIndex(direction) {
+      const nextIndex = currentAlbumIndex + direction;
+      if (nextIndex >= 0 && nextIndex < MEMORIES.length) {
+        currentAlbumIndex = nextIndex;
+        renderAlbumItem();
+      }
+    }
+
+    // --- BOUQUET WISH POPUP ---
+    function openWish(flowerId) {
+      const data = WISHES[flowerId];
+      if (!data) return;
+
+      const modal = document.getElementById('wish-modal');
+      const modalBox = modal.firstElementChild;
+      const emoji = document.getElementById('modal-emoji');
+      const title = document.getElementById('modal-title');
+      const content = document.getElementById('modal-content');
+
+      emoji.innerText = data.emoji;
+      title.innerText = data.title;
+      content.innerText = data.content;
+
+      // Animate modal open
+      modal.classList.remove('hidden');
+      void modal.offsetWidth; // force browser layout recalculation
+      modal.classList.add('opacity-100');
+      modalBox.classList.remove('scale-95');
+      modalBox.classList.add('scale-100');
+
+      // Update interactive label status
+      clickedFlowers.add(flowerId);
+      const label = document.getElementById(`label-flower-${flowerId}`);
+      if (label) {
+        label.innerText = "OPENED ♡";
+        label.classList.remove('text-[#d4b59e]');
+        label.classList.add('text-gray-300');
+        label.parentElement.classList.add('opacity-70');
+      }
+
+      // Show final progression button if all flowers are opened
+      if (clickedFlowers.size === 3) {
+        const nextButton = document.getElementById('btn-to-intro');
+        nextButton.classList.remove('hidden');
+        nextButton.classList.add('inline-block');
+      }
+    }
+
+    function closeWish() {
+      const modal = document.getElementById('wish-modal');
+      const modalBox = modal.firstElementChild;
+
+      modal.classList.remove('opacity-100');
+      modalBox.classList.remove('scale-100');
+      modalBox.classList.add('scale-95');
+
+      setTimeout(() => {
+        if (!modal.classList.contains('opacity-100')) {
+          modal.classList.add('hidden');
+        }
+      }, 300);
+    }
+
+    // --- INTIALIZATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingHearts();
+    });
+  </script>
+</body>
+</html>
